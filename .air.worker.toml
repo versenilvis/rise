@@ -1,0 +1,26 @@
+root = "."
+tmp_dir = "tmp/worker"
+
+[build]
+    cmd = "go build -o ./tmp/worker/rise-worker ./cmd/worker"
+    entrypoint = "./tmp/worker/rise-worker"
+    include_dir = ["cmd/worker", "internal/worker", "internal/contract", "internal/platform"]
+    include_ext = ["go"]
+    include_file = ["go.mod", "go.sum"]
+    exclude_dir = ["tmp"]
+    exclude_regex = ["_test[.]go$"]
+    delay = 200
+    kill_delay = "500ms"
+    send_interrupt = true
+    stop_on_error = true
+    log = "build_worker.log"
+
+[log]
+    time = true
+
+[color]
+    main = "yellow"
+    watcher = "blue"
+
+[misc]
+    clean_on_exit = true

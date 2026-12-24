@@ -1,0 +1,17 @@
+# Local project notes and AI tools
+/CONTEXT.md
+/docs/plan/
+/AGENTS.md
+/CLAUDE.md
+/.agents/
+/.codex/
+/.claude/
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+
+# Local Go build outputs
+/bin/
+/tmp/

@@ -1,0 +1,13 @@
+# Local development only. Compose binds both listeners to loopback.
+rtspTransports: [tcp]
+hls: false
+webrtc: false
+srt: false
+moq: false
+
+pathDefaults:
+  overridePublisher: false
+
+paths:
+  live/test:
+  relay/test:

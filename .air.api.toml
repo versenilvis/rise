@@ -1,0 +1,26 @@
+root = "."
+tmp_dir = "tmp/api"
+
+[build]
+    cmd = "CGO_ENABLED=0 go build -o ./tmp/api/rise-api ./cmd/api"
+    entrypoint = "./tmp/api/rise-api"
+    include_dir = ["cmd/api", "internal/api", "internal/contract", "internal/platform"]
+    include_ext = ["go"]
+    include_file = ["go.mod", "go.sum"]
+    exclude_dir = ["tmp"]
+    exclude_regex = ["_test[.]go$"]
+    delay = 200
+    kill_delay = "500ms"
+    send_interrupt = true
+    stop_on_error = true
+    log = "build_api.log"
+
+[log]
+    time = true
+
+[color]
+    main = "magenta"
+    watcher = "cyan"
+
+[misc]
+    clean_on_exit = true
