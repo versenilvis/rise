@@ -25,13 +25,17 @@ services:
       - "127.0.0.1:${RTMP_PORT:-1935}:1935"
       - "127.0.0.1:${RTSP_PORT:-8554}:8554"
 
-  # Opt in until the two entry points are long-running services.
+  # Use the app profile instead of Air for container builds.
   api:
     profiles: [app]
     build:
       context: .
       target: api
+    ports:
+      - "127.0.0.1:${RISE_HTTP_PORT:-8080}:${RISE_HTTP_PORT:-8080}"
     environment:
+      RISE_HTTP_HOST: "0.0.0.0"
+      RISE_HTTP_PORT: ${RISE_HTTP_PORT:-8080}
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
