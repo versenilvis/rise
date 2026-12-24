@@ -4,7 +4,7 @@ tmp_dir = "tmp/api"
 [build]
     cmd = "CGO_ENABLED=0 go build -o ./tmp/api/rise-api ./cmd/api"
     entrypoint = "./tmp/api/rise-api"
-    include_dir = ["cmd/api", "internal/api", "internal/contract", "internal/platform"]
+    include_dir = ["cmd/api", "internal/api", "internal/contract", "internal/config"]
     include_ext = ["go"]
     include_file = ["go.mod", "go.sum"]
     exclude_dir = ["tmp"]
