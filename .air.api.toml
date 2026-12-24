@@ -16,11 +16,7 @@ tmp_dir = "tmp/api"
     log = "build_api.log"
 
 [log]
-    time = true
-
-[color]
-    main = "magenta"
-    watcher = "cyan"
+    silent = true
 
 [misc]
     clean_on_exit = true

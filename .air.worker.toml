@@ -16,11 +16,7 @@ tmp_dir = "tmp/worker"
     log = "build_worker.log"
 
 [log]
-    time = true
-
-[color]
-    main = "yellow"
-    watcher = "blue"
+    silent = true
 
 [misc]
     clean_on_exit = true
