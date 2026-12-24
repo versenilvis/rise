@@ -31,6 +31,11 @@ services:
     build:
       context: .
       target: api
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      RISE_WORKER_TOKEN: ${RISE_WORKER_TOKEN:-}
     depends_on:
       postgres:
         condition: service_healthy
@@ -40,6 +45,10 @@ services:
     build:
       context: .
       target: worker
+    environment:
+      RISE_CONTROL_ADDR: api:9090
+      RISE_WORKER_ID: ${RISE_WORKER_ID:-}
+      RISE_WORKER_TOKEN: ${RISE_WORKER_TOKEN:-}
     depends_on: [api, mediamtx]
 
 volumes:
