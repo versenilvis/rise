@@ -1,4 +1,7 @@
-# Local development only. Compose binds both listeners to loopback.
+# Local development only. Compose binds all listeners to loopback.
+rtmpEncryption: optional
+rtmpServerCert: /tls/mediamtx.crt
+rtmpServerKey: /tls/mediamtx.key
 rtspTransports: [tcp]
 hls: false
 webrtc: false
