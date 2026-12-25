@@ -2,7 +2,7 @@ root = "."
 tmp_dir = "tmp/worker"
 
 [build]
-    cmd = "go build -o ./tmp/worker/rise-worker ./cmd/worker"
+    cmd = "echo Building... && go build -o ./tmp/worker/rise-worker ./cmd/worker"
     entrypoint = "./tmp/worker/rise-worker"
     include_dir = ["cmd/worker", "internal/worker", "internal/contract", "internal/config", "internal/inference"]
     include_ext = ["go"]
