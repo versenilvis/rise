@@ -15,3 +15,6 @@
 # Local Go build outputs
 /bin/
 /tmp/
+
+# Local gRPC certificate and private key
+/.local/

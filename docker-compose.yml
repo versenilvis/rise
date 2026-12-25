@@ -21,8 +21,11 @@ services:
     image: bluenviron/mediamtx:1.22.1
     volumes:
       - ./configs/mediamtx.yml:/mediamtx.yml:ro
+      - ./.local/tls/mediamtx.crt:/tls/mediamtx.crt:ro
+      - ./.local/tls/mediamtx.key:/tls/mediamtx.key:ro
     ports:
       - "127.0.0.1:${RTMP_PORT:-1935}:1935"
+      - "127.0.0.1:${RTMPS_PORT:-1936}:1936"
       - "127.0.0.1:${RTSP_PORT:-8554}:8554"
 
   # Use the app profile instead of Air for container builds.
@@ -31,9 +34,16 @@ services:
     build:
       context: .
       target: api
+    user: "${RISE_LOCAL_UID:-65532}:65532"
+    working_dir: /
+    volumes:
+      - ./.local/tls/api.crt:/.local/tls/api.crt:ro
+      - ./.local/tls/api.key:/.local/tls/api.key:ro
     ports:
       - "127.0.0.1:${RISE_HTTP_PORT:-8080}:${RISE_HTTP_PORT:-8080}"
     environment:
+      RISE_GRPC_ADDR: "0.0.0.0:9090"
+      RISE_WORKER_ID: ${RISE_WORKER_ID:-}
       RISE_HTTP_HOST: "0.0.0.0"
       RISE_HTTP_PORT: ${RISE_HTTP_PORT:-8080}
       POSTGRES_HOST: postgres
@@ -49,6 +59,8 @@ services:
     build:
       context: .
       target: worker
+    volumes:
+      - ./.local/tls/api.crt:/.local/tls/api.crt:ro
     environment:
       RISE_CONTROL_ADDR: api:9090
       RISE_WORKER_ID: ${RISE_WORKER_ID:-}
