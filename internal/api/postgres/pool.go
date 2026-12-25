@@ -11,10 +11,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func Open(ctx context.Context, cfg config.APIConfig) (*pgxpool.Pool, error) {
+func Open(ctx context.Context, cfg config.PostgresConfig) (*pgxpool.Pool, error) {
 	endpoint := url.URL{
 		Scheme: "postgres",
-		Host:   net.JoinHostPort(cfg.PostgresHost, strconv.Itoa(int(cfg.PostgresPort))),
+		Host:   net.JoinHostPort(cfg.Host, strconv.Itoa(int(cfg.Port))),
 		User:   url.User("rise"),
 		Path:   "/rise",
 	}
@@ -22,7 +22,7 @@ func Open(ctx context.Context, cfg config.APIConfig) (*pgxpool.Pool, error) {
 	if err != nil {
 		return nil, fmt.Errorf("parse database configuration: %w", err)
 	}
-	opts.ConnConfig.Password = cfg.PostgresPassword
+	opts.ConnConfig.Password = cfg.Password
 	pool, err := pgxpool.NewWithConfig(ctx, opts)
 	if err != nil {
 		return nil, fmt.Errorf("create database pool: %w", err)
